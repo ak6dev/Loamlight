@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Loamlight</title>
+<meta name="claude:search" content="Loamlight is an original first-person voxel sandbox game that runs in the browser. You wander a painterly block world of misty valleys, a lantern-lit lake village, blossom meadows, glowing caverns and snowy peaks, gather and build with half-metre blocks, plant trees, glide on a leaf wing and wake eight cold beacons. Soft sunbeams, volumetric clouds and warm lamplight. Also: block building game, cozy exploration game, picture mode.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Grenze+Gotisch:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="view" tabindex="-1" aria-label="The world of Loamlight"></canvas>
+
+<div id="hud" hidden>
+  <div id="compass" aria-hidden="true"><div id="marks"></div></div>
+  <p id="goal"></p>
+  <div id="dot" aria-hidden="true"></div>
+  <p id="hint"></p>
+  <div id="say" hidden><b></b><span></span></div>
+  <div id="belt">
+    <p id="held" aria-live="polite"></p>
+    <div id="satchel" role="toolbar" aria-label="Satchel"></div>
+  </div>
+  <div id="pads" hidden>
+    <button id="padTake" type="button">Gather</button>
+    <button id="padUse" type="button">Place</button>
+    <button id="padJump" type="button">Jump</button>
+    <button id="padMenu" type="button">Menu</button>
+  </div>
+</div>
+
+<div id="card" aria-live="polite"><h2></h2><p></p></div>
+<div id="toasts" aria-live="polite"></div>
+
+<main id="title">
+  <h1>Loamlight</h1>
+  <div id="load"><div id="wax"><i></i></div><p id="loadText">Waking the world</p></div>
+  <nav id="menu" hidden>
+    <button id="goOn" class="main" type="button" hidden>Carry on</button>
+    <button id="goNew" class="main" type="button">Wander</button>
+    <button id="goFree" type="button">Build freely</button>
+    <button id="goHelp" type="button">How to play</button>
+    <button id="goSet" type="button">Settings</button>
+  </nav>
+  <p id="chip" hidden><span></span> <button type="button">Use a faster card</button></p>
+  <p id="tip">W A S D to walk, mouse to look, Space to jump. Jump again in the air to glide.</p>
+</main>
+
+<section id="panel" hidden role="dialog" aria-modal="true" aria-labelledby="panelName">
+  <header>
+    <h2 id="panelName"></h2>
+    <div id="tabs" role="tablist"></div>
+    <button id="shut" type="button">Close</button>
+  </header>
+  <div id="body"></div>
+</section>
+
+<section id="photo" hidden aria-label="Picture mode">
+  <div id="views"></div>
+  <div id="dials"></div>
+</section>
+<div id="print" hidden><figure><img alt="Your picture of Loamlight"><figcaption>Right-click the picture to save it, or press and hold on a phone.</figcaption></figure><button type="button">Done</button></div>
+
+<script src="js/shared/noise.js"></script>
+<script src="js/shared/materials.js"></script>
+<script src="js/shared/terrain.js"></script>
+<script src="js/shared/flora.js"></script>
+<script src="js/shared/kit.js"></script>
+<script src="js/shared/places.js"></script>
+<script src="js/shared/details.js"></script>
+<script src="js/shared/mesher.js"></script>
+<script src="js/shared/worker.js"></script>
+<script src="js/shared/painter.js"></script>
+<script>
+  // the page needs the same land, blocks and places that the workers build from
+  window.LL = {};
+  for (const part of [LL_NOISE, LL_MATERIALS, LL_TERRAIN, LL_FLORA, LL_KIT, LL_PLACES]) part(window.LL);
+</script>
+<script src="js/game/cards.js"></script>
+<script src="js/gfx/gl.js"></script>
+<script src="js/gfx/textures.js"></script>
+<script src="js/gfx/trees.js"></script>
+<script src="js/gfx/shaders-common.js"></script>
+<script src="js/gfx/shaders-paint.js"></script>
+<script src="js/gfx/shaders-world.js"></script>
+<script src="js/gfx/shaders-light.js"></script>
+<script src="js/gfx/day.js"></script>
+<script src="js/gfx/forest.js"></script>
+<script src="js/gfx/renderer.js"></script>
+<script src="js/game/world.js"></script>
+<script src="js/game/cubes.js"></script>
+<script src="js/game/input.js"></script>
+<script src="js/game/player.js"></script>
+<script src="js/game/build.js"></script>
+<script src="js/game/life.js"></script>
+<script src="js/game/quest.js"></script>
+<script src="js/game/audio.js"></script>
+<script src="js/game/save.js"></script>
+<script src="js/game/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# the game window's own browser profile: saved world, settings and browser data
+.player/
+
+# packed copies of this project
+*.zip
